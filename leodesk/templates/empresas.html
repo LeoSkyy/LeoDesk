@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>🏢 Empresas</h1>
+
+<a href="/nova_empresa" class="btn btn-top">+ Nova Empresa</a>
+
+<div class="card">
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Empresa</th>
+            <th>CNPJ</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for e in empresas %}
+        <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.nome }}</td>
+            <td>{{ e.cnpj }}</td>
+            <td>{{ e.status }}</td>
+            <td>
+                <a href="/editar_empresa/{{ e.id }}" class="btn-action">Editar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login - LeoDesk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+
+    <img src="{{ url_for('static', filename='img/logo.png') }}" class="login-logo">
+
+    <h2 class="login-title">Acesse sua conta</h2>
+
+    <form method="POST" class="login-form">
+
+        <label class="login-label">Usuário</label>
+        <input type="text" name="usuario" placeholder="Digite seu usuário" required>
+
+        <label class="login-label">Senha</label>
+        <input type="password" name="senha" placeholder="Digite sua senha" required>
+
+        {% if erro %}
+        <p class="erro">{{ erro }}</p>
+        {% endif %}
+
+        <button type="submit" class="btn-login">Entrar</button>
+
+    </form>
+
+    <p class="copy">© 2025 Leodesk - Todos os direitos reservados.</p>
+</div>
+
+</body>
+</html>

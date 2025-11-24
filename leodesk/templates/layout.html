@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>LeoDesk</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <header class="header">
+
+      <button id="collapse-btn" class="collapse-btn">☰</button>
+      
+      <div class="header-left"></div>
+
+      <div class="header-right">
+          <button id="pin-btn" class="theme-btn" title="Fixar Menu"><i class="fas fa-thumbtack"></i></button>
+
+          <button id="toggle-theme" class="theme-btn" title="Trocar Tema">🌓</button>
+
+          <a href="{{ url_for('perfil') }}" class="user-label">👤 {{ session.get('usuario','') }}</a>
+          <a href="{{ url_for('logout') }}" class="logout-link" title="Sair">🚪 Sair</a>
+      </div>
+  </header>
+
+  <div class="sidebar" id="sidebar">
+      
+      <div class="logo-container">
+          <img 
+              id="logo-theme"
+              src="{{ url_for('static', filename='img/logo-light.png') }}" 
+              alt="LeoDesk Logo" 
+              class="logo">
+      </div>
+
+
+      <!-- ======================================================== -->
+      <!--   SE NÃO FOR CLIENTE → MOSTRA DASHBOARD PRIMEIRO         -->
+      <!-- ======================================================== -->
+      {% if not is_cliente() %}
+          <a href="{{ url_for('dashboard') }}" 
+             class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+             🏠 <span class="link-text">Dashboard</span>
+          </a>
+      {% endif %}
+
+
+      <!-- ======================================================== -->
+      <!--   CHAMADOS → APARECE PARA TODOS (CLIENTE / OPERADOR)    -->
+      <!-- ======================================================== -->
+      <a href="{{ url_for('chamados') }}" 
+         class="{% if request.endpoint in ['chamados','novo_chamado','editar_chamado'] %}active{% endif %}">
+         📝 <span class="link-text">Chamados</span>
+      </a>
+
+
+      <!-- ======================================================== -->
+      <!--   SE NÃO FOR CLIENTE → MOSTRA MÓDULOS AVANÇADOS         -->
+      <!-- ======================================================== -->
+      {% if not is_cliente() %}
+
+          <a href="{{ url_for('empresas') }}" 
+             class="{% if request.endpoint in ['empresas','nova_empresa','editar_empresa'] %}active{% endif %}">
+             🏢 <span class="link-text">Empresas</span>
+          </a>
+
+          <a href="{{ url_for('usuarios') }}" 
+             class="{% if request.endpoint in ['usuarios','novo_usuario','editar_usuario'] %}active{% endif %}">
+             👥 <span class="link-text">Usuários</span>
+          </a>
+
+          <a href="{{ url_for('relatorios') }}" 
+             class="{% if request.endpoint == 'relatorios' %}active{% endif %}">
+             📊 <span class="link-text">Relatórios</span>
+          </a>
+
+      {% endif %}
+
+  </div>
+  
+  <div class="content-area" id="content-area">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash-{{ 'erro' if cat=='error' else 'sucesso' }}" role="alert">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

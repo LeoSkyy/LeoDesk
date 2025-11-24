@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Relatório de Chamados</title>
+  <style>
+    /* CSS simples e compatível com WeasyPrint */
+    body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 12px; color: #222; margin: 20px; }
+    h1 { font-size: 18px; margin-bottom: 6px; }
+    .meta { font-size: 11px; margin-bottom: 12px; color: #444; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    table th, table td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table th { background: #f6f6f6; font-weight: bold; }
+    .nowrap { white-space: nowrap; }
+    .small { font-size: 11px; color: #555; }
+    footer { position: fixed; bottom: 10px; width: 100%; text-align: center; font-size: 10px; color: #777; }
+  </style>
+</head>
+<body>
+  <h1>Relatório de Chamados</h1>
+  <div class="meta">
+    {% if filtros.data_inicio %} Período: {{ filtros.data_inicio }} {% endif %}
+    {% if filtros.data_fim %} — {{ filtros.data_fim }} {% endif %}
+    {% if filtros.empresa %} | Empresa: {{ filtros.empresa }} {% endif %}
+    {% if filtros.status %} | Status: {{ filtros.status }} {% endif %}
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="nowrap">ID</th>
+        <th>Título</th>
+        <th>Cliente</th>
+        <th class="nowrap">Status</th>
+        <th class="nowrap">Data Abertura</th>
+        <th>Descrição</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if dados %}
+        {% for d in dados %}
+          <tr>
+            <td class="nowrap">{{ d.id }}</td>
+            <td>{{ d.titulo }}</td>
+            <td>{{ d.cliente }}</td>
+            <td class="nowrap">{{ d.status }}</td>
+            <td class="nowrap">{{ d.data_abertura }}</td>
+            <td>{{ d.descricao }}</td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="6" class="small">Nenhum registro encontrado para os filtros selecionados.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <footer>Gerado em {{ "%d/%m/%Y %H:%M" | format() if False else (now().strftime("%d/%m/%Y %H:%M") if False else "") }}</footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+import sys
+import os
+
+# Caminho do projeto
+sys.path.insert(0, "C:/xampp/htdocs/leodesk")
+
+# Importa a aplicação Flask
+from app import app as application

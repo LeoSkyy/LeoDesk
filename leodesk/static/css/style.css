@@ -1,0 +1,158 @@
+/* ======== ESTILO BASE ======== */
+body {
+    margin: 0;
+    padding: 0;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #0d0d0d;
+    padding: 25px;
+    position: fixed;
+    border-right: 2px solid #222;
+}
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-small {
+    width: 85px;
+    margin-bottom: 10px;
+}
+
+.logo-title {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* ======== MENU ======== */
+.menu {
+    list-style: none;
+    padding: 0;
+}
+
+.menu li {
+    margin: 18px 0;
+}
+
+.menu a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 17px;
+    padding: 10px 15px;
+    display: block;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.menu a:hover {
+    background: #00994d;
+    color: #fff;
+}
+
+.logout {
+    color: #ff5e5e !important;
+}
+
+/* ======== CONTEÚDO ======== */
+.content {
+    margin-left: 280px;
+    padding: 40px;
+}
+
+/* ======== CARDS DO DASHBOARD ======== */
+.card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    width: 280px;
+    display: inline-block;
+    margin-right: 20px;
+    text-align: center;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #00d26a;
+}
+
+.card-number {
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+/* ======== LISTAS ======== */
+.table {
+    width: 95%;
+    border-spacing: 0 8px;
+}
+
+.table tr {
+    background: #1c1c1c;
+    border-radius: 10px;
+}
+
+.table td {
+    padding: 12px;
+}
+
+/* ======== LOGIN BONITO NO MEIO ======== */
+.login-container {
+    width: 400px;
+    margin: 0 auto;
+    margin-top: 130px;
+    text-align: center;
+}
+
+.login-logo {
+    width: 180px;
+}
+
+.login-box {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 10px;
+    background: #2a2a2a;
+    color: white;
+}
+
+button {
+    width: 95%;
+    padding: 14px;
+    border: none;
+    background: #00994d;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00cc66;
+}
+
+/* Rodapé login */
+.login-footer {
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.8;
+}

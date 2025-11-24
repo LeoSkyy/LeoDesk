@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>📋 Chamados</h1>
+<a href="{{ url_for('novo_chamado') }}" class="btn btn-top">+ Novo Chamado</a>
+
+<!-- FORMULÁRIO DE FILTRO ADICIONADO AQUI -->
+<div class="card" style="margin-bottom: 20px;">
+    <form method="GET" class="form-box" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
+        
+        <div>
+            <label>ID / Título:</label>
+            <input type="text" name="id_chamado" value="{{ current_id or '' }}" placeholder="Buscar por ID ou Título">
+        </div>
+
+        <div>
+            <label>Status:</label>
+            <select name="status">
+                <option value="">-- Todos --</option>
+                <option value="Aberto" {% if current_status == 'Aberto' %}selected{% endif %}>Aberto</option>
+                <option value="Em Andamento" {% if current_status == 'Em Andamento' %}selected{% endif %}>Em Andamento</option>
+                <option value="Fechado" {% if current_status == 'Fechado' %}selected{% endif %}>Fechado</option>
+            </select>
+        </div>
+
+        {% if not is_cliente %}
+        <div>
+            <label>Cliente / Empresa:</label>
+            <select name="cliente">
+                <option value="">-- Todos --</option>
+                {% for e in empresas %}
+                    <option value="{{ e }}" {% if current_cliente == e %}selected{% endif %}>{{ e }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <button class="btn">🔎 Aplicar Filtros</button>
+        <a href="{{ url_for('chamados') }}" class="btn btn-secondary">Limpar</a>
+    </form>
+</div>
+<!-- FIM FORMULÁRIO DE FILTRO -->
+
+<div class="card">
+    {% if chamados %}
+    <table class="table">
+        <tr>
+            <th>ID</th><th>Título</th><th>Cliente</th><th>Status</th><th>Abertura</th><th>Última Atualização</th>
+        </tr>
+        {% for c in chamados %}
+        <tr ondblclick="window.location='{{ url_for('editar_chamado', chamado_id=c['id']) }}'">
+            <td>{{ c['id'] }}</td>
+            <td>{{ c['titulo'] }}</td>
+            <td>{{ c['cliente'] }}</td>
+            <td>
+                <span class="status-badge status-{{ c['status']|lower|replace(' ', '-') }}">
+                    {{ c['status'] }}
+                </span>
+            </td>
+            <td>{{ c['data_abertura'] }}</td>
+            <td>{{ c['data_ultima_atualizacao'] or 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Nenhum chamado encontrado com os filtros aplicados.</p>
+    {% endif %}
+</div>
+
+<!-- Estilos para os status (sugestão para adicionar no seu style.css se ainda não tiver) -->
+<style>
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--preto); /* Ajuste conforme seu tema */
+}
+
+.status-aberto { background-color: #00A651; color: white; } /* Verde */
+.status-em-andamento { background-color: #FFD166; color: #333; } /* Amarelo */
+.status-fechado { background-color: #F94144; color: white; } /* Vermelho */
+</style>
+
+
+{% endblock %}

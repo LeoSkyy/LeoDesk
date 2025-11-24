@@ -1,0 +1,675 @@
+/* ==========================================================
+   PALETA LEODESK (MODO ESCURO - PROFISSIONAL COM BORDAS)
+   ========================================================== */
+:root{
+  --verde: #00A651;
+  --verde-escuro: #00823F;
+
+  --preto: #000000;
+  --preto-suave: #0A0A0A; /* Fundo do Body */
+
+  --cinza-escuro: #1a1a1a; /* Fundo do Header/Sidebar/Cards */
+  --cinza-medio: #222; /* Fundo dos Inputs/Hover */
+  --cinza: #333; /* Hover mais escuro */
+  --cinza-borda: #444; /* Borda suave */
+
+  --branco: #ffffff; /* Texto claro */
+  --muted: #9aa0a6; /* Texto suave */
+}
+
+/* ==========================================================
+   RESET / GLOBAL
+   ========================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+body{
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background:var(--preto-suave);
+  color:var(--branco);
+}
+
+/* LINKS */
+a{color:inherit;text-decoration:none}
+
+/* BOTÕES (Geral) */
+.btn{
+  background:var(--verde);
+  color:var(--branco);
+  padding:8px 15px;
+  border-radius:6px;
+  cursor:pointer;
+  display:inline-block;
+  font-weight:600;
+  border:none;
+  transition:background 0.2s;
+}
+
+.btn:hover{
+  background:var(--verde-escuro);
+}
+
+.btn-secondary{
+  background:var(--cinza);
+}
+.btn-secondary:hover{
+  background:var(--cinza-medio);
+}
+.btn-top{
+  margin-bottom:20px;
+}
+
+/* INPUTS */
+input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="date"], textarea, select{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+  border:1px solid var(--cinza-borda);
+  border-radius:6px;
+  background:var(--cinza-medio);
+  color:var(--branco);
+}
+
+textarea{
+  resize:vertical;
+}
+
+/* INPUT DE ARQUIVO CUSTOMIZADO */
+.file-btn {
+    background: var(--cinza);
+    color: var(--branco);
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+    border: 1px solid var(--cinza-borda);
+}
+.file-btn:hover {
+    background: var(--cinza-medio);
+}
+.file-input {
+    display: none;
+}
+.file-name {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+
+/* CARDs */
+.card{
+  background:var(--cinza-escuro);
+  padding:20px;
+  border-radius:10px;
+  /* Adiciona uma borda suave para separar os cards do fundo */
+  border: 1px solid var(--cinza-borda); 
+  box-shadow:0 2px 4px rgba(0,0,0,0.2); 
+  margin-bottom:20px;
+}
+
+.form-card{
+  max-width:500px;
+  margin:20px auto;
+}
+
+/* FLASH MESSAGES */
+.flash-sucesso{
+  background:var(--verde-escuro);
+  color:white;
+  padding:10px;
+  border-radius:6px;
+  margin-bottom:15px;
+}
+.flash-erro{
+  background:#F94144; /* Vermelho forte */
+  color:white;
+  padding:10px;
+  border-radius:6px;
+  margin-bottom:15px;
+}
+
+
+/* ==========================================================
+   TABELAS
+   ========================================================== */
+.table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--cinza-escuro);
+  border-radius:8px;
+  overflow:hidden;
+}
+.table th, .table td{
+  padding:12px 15px;
+  text-align:left;
+  border-bottom:1px solid var(--cinza-borda);
+}
+.table th{
+  background:var(--cinza-medio);
+  font-weight:600;
+  color:var(--branco);
+}
+.table tr:last-child td{
+  border-bottom:none;
+}
+.table tr:hover{
+  background:var(--cinza-medio);
+  cursor:pointer;
+}
+
+/* Botões de Ação na Tabela */
+.btn-action{
+  background:var(--verde-escuro);
+  color:var(--branco);
+  padding:4px 8px;
+  border-radius:4px;
+  font-size:0.9em;
+  font-weight:500;
+  transition:background 0.2s;
+}
+.btn-action:hover{
+  background:var(--verde);
+}
+
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+.header{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:60px;
+  background:var(--cinza-escuro);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:0 20px;
+  z-index:1000;
+  /* Borda na parte inferior e sombra para separar do conteúdo */
+  border-bottom: 1px solid var(--cinza-borda); 
+  box-shadow:0 2px 5px rgba(0,0,0,0.3); 
+}
+
+/* Garante que a logo antiga do header esteja oculta */
+.header-left {
+  display: none; 
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.user-label{
+  font-weight:600;
+  color:var(--muted);
+}
+.logout-link{
+  color:#F94144;
+  font-weight:600;
+}
+.theme-btn, .collapse-btn{
+  background:transparent;
+  border:none;
+  font-size:1.2em;
+  cursor:pointer;
+  color:var(--branco);
+}
+
+
+/* ==========================================================
+   SIDEBAR (MENU LATERAL) - LOGO MAIOR E SEM EFEITOS
+   ========================================================== */
+.sidebar{
+  position:fixed;
+  top:60px; 
+  left:0;
+  width:250px;
+  height:calc(100% - 60px); 
+  background:var(--cinza-escuro);
+  padding-top:0; 
+  z-index:999;
+  transition:width 0.3s, transform 0.3s; 
+  /* Borda na lateral direita para separar do conteúdo */
+  border-right: 1px solid var(--cinza-borda); 
+  box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+  overflow-y: auto;
+}
+
+/* ------------------- CONFIGURAÇÃO DA LOGO - MÁXIMA (120px) E SEM EFEITOS ------------------ */
+.sidebar .logo-container {
+    padding: 10px 0 !important; /* Remove padding */
+    margin: 0 auto !important; /* Centraliza horizontalmente e remove margens */
+    display: flex; 
+    flex-direction: column; /* Altera para que a imagem e o H2 fiquem um abaixo do outro */
+    align-items: center;
+    justify-content: center; 
+    background: transparent !important; /* Fundo transparente */
+    border: none !important; /* Sem borda */
+}
+.sidebar .logo-container h2 {
+    color: var(--branco); /* Usa a cor de texto do tema atual (branco no escuro) */
+    font-size: 1.5em; 
+    margin: 5px 0 10px 0; /* Espaçamento entre a logo e o nome */
+}
+
+.sidebar .logo {
+    width: 130px !important;     /* 🔥 tamanho padrão */
+    height: 130px !important;    /* 🔥 igual para light e dark */
+    margin: 12px 0 !important;
+    object-fit: contain !important;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+
+
+/* Configura o texto dos links de módulos */
+.sidebar .link-text {
+    opacity: 1; 
+    transition: opacity 0.3s; 
+    position: static; 
+    left: auto;
+    margin-left: 10px;
+    white-space: nowrap; 
+}
+
+/* Ajuste padrão dos links */
+.sidebar a{
+  display:flex; 
+  align-items:center;
+  padding:12px 20px;
+  margin-bottom:5px;
+  color:var(--muted);
+  font-weight:500;
+  transition:background 0.2s, color 0.2s;
+  border-left: none; 
+}
+.sidebar a span:first-child {
+    min-width: 25px; 
+}
+
+
+.sidebar a:hover{
+  background:var(--cinza);
+  color:var(--branco);
+}
+
+.sidebar a.active{
+  background:var(--verde-escuro); 
+  color:var(--branco);
+}
+
+
+/* ==========================================================
+   EFEITO DE RECOLHIMENTO (HOVER) - Desktop Only
+   ========================================================== */
+
+/* 1. MODO RECOLHIDO PADRÃO (Largura mínima) */
+.sidebar.collapsed {
+    width: 140px; /* Ajustado para 140px para caber a logo de 120px com padding */
+}
+
+/* Oculta o texto dos links no modo recolhido */
+.sidebar.collapsed .link-text {
+    opacity: 0; 
+    position: absolute; 
+    pointer-events: none; 
+}
+
+/* Ajusta a logo e o ícone no modo recolhido para centralizar */
+.sidebar.collapsed .logo-container {
+    justify-content: center; 
+}
+.sidebar.collapsed a {
+    justify-content: center;
+}
+.sidebar.collapsed a span:first-child { 
+    margin-left: 0; 
+    margin-right: 0; 
+    font-size: 1.2em;
+}
+
+/* 2. Conteúdo Principal move para a esquerda */
+.content-area.shifted {
+    margin-left: 140px; /* Ajustado para 140px */
+}
+
+/* 3. Sidebar expande no HOVER (se não estiver fixo) */
+.sidebar.collapsed:not(.fixed):hover {
+    width: 250px; 
+}
+
+/* 4. Ícones/Textos aparecem no HOVER */
+.sidebar.collapsed:not(.fixed):hover .link-text {
+    opacity: 1; 
+    position: static; 
+    margin-left: 10px;
+}
+/* 5. Mantém a largura expandida se estiver fixo */
+.sidebar.fixed {
+    width: 250px !important;
+}
+
+
+/* ==========================================================
+   CONTEÚDO PRINCIPAL
+   ========================================================== */
+.content-area{
+  margin-left:250px; 
+  padding-top:60px; 
+  padding:60px 20px 20px 20px;
+  transition:margin-left 0.3s;
+  min-height:100vh;
+}
+
+/* ==========================================================
+   DASHBOARD (AJUSTE DE ESPAÇAMENTO)
+   ========================================================== */
+.dashboard-container {
+    padding: 0;
+}
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.dashboard-card {
+    flex: 1;
+    min-width: 300px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px; /* NOVO: Adiciona espaço abaixo dos cards */
+}
+.dashboard-card h3 {
+    margin-bottom: 15px;
+    color: var(--verde);
+}
+/* NOVO: Classe para o card de resumo de status */
+.dashboard-card.resumo-status {
+    height: auto; /* Permite que o card se ajuste ao conteúdo */
+    padding: 15px 20px;
+    margin-top: 25px; /* Adiciona o espaçamento do gráfico */
+}
+.dashboard-card.resumo-status p {
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+
+/* ==========================================================
+   LOGIN SCREEN (integrado)
+   ========================================================== */
+.login-body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  background:var(--preto-suave);
+}
+.login-container{
+  width:420px;
+  padding:35px;
+  background:var(--cinza-escuro);
+  border-radius:14px;
+  border:1px solid var(--cinza-borda);
+  text-align:center;
+  box-shadow:0 8px 16px rgba(0,0,0,0.5);
+}
+
+/* Garante que a logo do login também não tenha efeitos */
+.login-logo{
+  width:200px;
+  margin-bottom:20px;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 auto 20px auto !important;
+}
+
+.login-title{
+  color:var(--branco);
+  margin-bottom:25px;
+  font-weight:600;
+}
+.login-label{
+  text-align:left;
+  display:block;
+  margin-bottom:5px;
+  color:var(--muted);
+}
+.login-form input[type="text"], .login-form input[type="password"] {
+    margin-bottom: 20px;
+    border: 1px solid var(--cinza-borda);
+    background: var(--cinza-medio);
+    color: var(--branco);
+}
+
+.btn-login{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  background:var(--verde);
+  font-weight:800;
+  border:none;
+  color:var(--branco);
+  cursor:pointer;
+  transition:background 0.2s;
+}
+
+.btn-login:hover{
+  background:var(--verde-escuro);
+}
+.login-form .erro {
+    background: #F94144;
+    color: white;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+.copy{
+    font-size:0.8em;
+    color:var(--muted);
+    margin-top:20px;
+}
+
+
+/* ==========================================================
+   TEMA CLARO PROFISSIONAL (FUNDO BRANCO PURO ABSOLUTO)
+   ========================================================== */
+body.light-mode{
+  --preto: #000000;
+  --preto-suave: #ffffff !important; /* Fundo do Body: Branco Puro ABSOLUTO */
+  --cinza-escuro: #ffffff !important; /* Fundo dos Cards/Sidebar/Header: Branco Puro ABSOLUTO */
+  --cinza-medio: #f7f7f7 !important; /* Fundo dos Inputs/Tabelas (Quase Branco para contraste) */
+  --cinza: #e8e8e8 !important; /* Hover (Cinza muito claro) */
+  --cinza-borda: #dddddd !important; /* Borda clara */
+  --branco: #000 !important; /* Texto preto */
+  --muted: #6c757d !important; /* Texto cinza escuro */
+
+  background:#ffffff !important; /* FORÇA o fundo do Body Branco Puro */
+  color:var(--branco);
+}
+
+body.light-mode .header{
+  background:#ffffff !important; /* Branco puro */
+  border-bottom:1px solid var(--cinza-borda);
+  box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+body.light-mode .theme-btn, body.light-mode .collapse-btn{
+    color: var(--branco) !important; /* Texto preto */
+}
+body.light-mode .sidebar{
+  background:#ffffff !important; /* Branco puro */
+  border-right:1px solid var(--cinza-borda);
+  box-shadow: -1px 0 3px rgba(0,0,0,0.08);
+}
+
+/* NOVO: Garante que o nome da logo fique preto */
+body.light-mode .sidebar .logo-container h2 {
+    color: #000 !important; 
+}
+
+body.light-mode .sidebar a:hover{
+  background:var(--cinza);
+}
+
+body.light-mode .sidebar a.active{
+  background:var(--verde); 
+  color:#ffffff !important; /* Texto branco no item verde */
+}
+
+body.light-mode .card{
+  background:#ffffff !important; /* Branco puro */
+  border:1px solid var(--cinza-borda);
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);
+}
+
+body.light-mode .table{
+  background:#ffffff !important; /* Branco puro */
+}
+body.light-mode .table th{
+  background:var(--cinza);
+}
+body.light-mode .table tr:hover{
+  background:var(--cinza-medio);
+}
+
+body.light-mode input[type="text"], body.light-mode input[type="password"], body.light-mode input[type="email"], body.light-mode input[type="number"], body.light-mode input[type="date"], body.light-mode textarea, body.light-mode select{
+  background:var(--cinza-medio);
+  color:var(--branco);
+  border:1px solid var(--cinza-borda);
+}
+
+body.light-mode .login-container{
+  background:#ffffff !important; /* Branco puro */
+}
+body.light-mode .btn-login{
+  color:#ffffff;
+}
+
+body.light-mode .file-btn {
+    background: var(--cinza-medio);
+    border: 1px solid var(--cinza-borda);
+    color: var(--branco);
+}
+body.light-mode .file-btn:hover {
+    background: var(--cinza);
+}
+
+
+/* ==========================================================
+   MOBILE & RESPONSIVO
+   ========================================================== */
+@media (max-width: 720px) {
+  /* Reseta a largura para Mobile */
+  .sidebar {
+    width: 100%;
+    transform: translateX(-100%);
+    z-index: 1001; 
+    height: calc(100% - 60px); 
+    top: 60px; 
+    transition: transform 0.3s;
+    border-right: none;
+  }
+  .sidebar.collapsed {
+      width: 100% !important; /* Ignora o modo recolhido no mobile */
+  }
+
+  /* Abre a Sidebar no Mobile */
+  .sidebar.open {
+    transform: translateX(0); 
+  }
+  
+  /* Garante que o texto dos links e a logo apareçam no mobile */
+  .sidebar .link-text {
+      opacity: 1; 
+      position: static;
+      margin-left: 10px;
+  }
+  .sidebar a {
+    justify-content: flex-start;
+  }
+  .sidebar a span:first-child { 
+    margin-left: 0;
+  }
+  .sidebar .logo-container {
+    /* Centraliza a logo no mobile, se estiver usando o layout grande */
+    justify-content: center;
+  }
+
+  /* Conteúdo Principal não tem margem no mobile */
+  .content-area {
+    margin-left: 0;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .content-area.shifted {
+      margin-left: 0 !important;
+  }
+  
+  /* Ajustes dos Cards */
+  .dashboard-card {
+    min-width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Ajustes do Header */
+  .header-right .user-label {
+    display: none; 
+  }
+  .header-right {
+    gap: 8px;
+  }
+
+  /* Mostra o botão de Menu/Recolher */
+  .collapse-btn {
+    display: block !important; 
+    color: var(--branco);
+    font-size: 1.5em;
+    position: absolute;
+    left: 20px;
+  }
+
+  /* Logout no final do menu lateral */
+  .logout-mobile {
+    display: flex !important; /* Força a exibição */
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--cinza);
+    text-align: center;
+    border-top: 1px solid var(--cinza-borda);
+  }
+
+  /* Remove o link de Logout do Header no Mobile */
+  .logout-link {
+      display: none;
+  }
+
+  /* Esconde o botão de Pin/Fixar no Mobile */
+  .header-right #pin-btn {
+      display: none !important;
+  }
+}
+
+/* Oculta o link de logout mobile no desktop */
+.logout-mobile {
+  display: none;
+}
+/* Oculta o botão de colapse no desktop */
+.collapse-btn{
+  display:none; 
+}
+/* Mostra o botão de Pin/Fixar no desktop */
+.header-right #pin-btn {
+    display: block;
+}

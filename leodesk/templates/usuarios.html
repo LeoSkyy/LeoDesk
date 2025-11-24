@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>👥 Usuários</h1>
+
+<a href="{{ url_for('novo_usuario') }}" class="btn btn-top">+ Novo Usuário</a>
+
+<div class="card">
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Usuário</th>
+            <th>Tipo</th>
+            <th>Status</th>
+            <th>Empresa</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.usuario }}</td>
+            <td>{{ u.tipo }}</td>
+            <td>{{ u.status }}</td>
+            <td>{{ u.empresa if u.empresa else "-" }}</td>
+
+            <td>
+                <a href="{{ url_for('editar_usuario', user_id=u.id) }}" class="btn-action">Editar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

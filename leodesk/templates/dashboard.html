@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<div class="dashboard-container">
+
+    <h1>Painel de Controle</h1>
+
+    <div class="dashboard-cards">
+
+        <!-- GRÁFICO DE STATUS -->
+        <div class="dashboard-card">
+            <h3>Resumo de Chamados</h3>
+            <canvas id="chartStatus"></canvas>
+        </div>
+
+        <!-- GRÁFICO DE LINHA -->
+        <div class="dashboard-card">
+            <h3>Chamados (últimos dias)</h3>
+            <canvas id="chartTimeline"></canvas>
+        </div>
+
+    </div>
+
+    <!-- CARD ÚNICO RESUMO (AGORA SEM DUPLICAÇÃO) -->
+    <div class="dashboard-card" style="margin-top:20px;">
+        <p><b>Chamados Abertos:</b> {{ abertos }}</p>
+        <p><b>Chamados Em Andamento:</b> {{ andamento }}</p>
+        <p><b>Chamados Fechados:</b> {{ fechados }}</p>
+    </div>
+
+</div>
+
+<script>
+    const datasChart = {{ datas_chart|tojson }};
+</script>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>Chamado #{{ chamado.id }}</h1>
+
+<a href="{{ url_for('chamados') }}" class="btn btn-secondary">⬅ Voltar</a>
+
+<div class="card" style="padding:20px; margin-top:20px;">
+
+    <h2>Informações do Chamado</h2>
+    <p><b>Título:</b> {{ chamado.titulo }}</p>
+    <p><b>Status:</b> {{ chamado.status }}</p>
+    <p><b>Descrição:</b> {{ chamado.descricao }}</p>
+
+    <hr>
+
+    <h3>Anexos</h3>
+
+    {% if anexos %}
+        <ul>
+            {% for a in anexos %}
+                <li>
+                    <a href="{{ url_for('download_anexo', anexo_id=a.id) }}">{{ a.nome_arquivo }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhum anexo enviado.</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('editar_chamado', chamado_id=chamado.id) }}">
+        <label>Anexar novo arquivo:</label>
+        <input type="file" name="anexo">
+        <button class="btn btn-success">Enviar</button>
+    </form>
+
+    <hr>
+
+    <h3>Adicionar Comentário</h3>
+    <form method="POST" action="{{ url_for('comentar', chamado_id=chamado.id) }}">
+        <textarea name="comentario" rows="4" required></textarea>
+        <button class="btn btn-primary">Enviar Comentário</button>
+    </form>
+
+    <hr>
+
+    <h3>Histórico</h3>
+    {% for h in historico %}
+        <p><b>{{ h.usuario }}</b> — {{ h.acao }}<br>
+        {{ h.detalhes }}</p>
+        <hr>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

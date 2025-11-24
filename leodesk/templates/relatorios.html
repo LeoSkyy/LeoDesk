@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>📊 Relatórios</h1>
+
+<div class="card">
+
+    <form method="GET" id="form-filtros" class="form-box" 
+        style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
+
+        <div>
+            <label>Data Inicial:</label>
+            <input type="date" name="data_inicio" value="{{ filtros.data_inicio or '' }}">
+        </div>
+
+        <div>
+            <label>Data Final:</label>
+            <input type="date" name="data_fim" value="{{ filtros.data_fim or '' }}">
+        </div>
+
+        <div>
+            <label>Empresa:</label>
+            <select name="empresa">
+                <option value="">-- Todas --</option>
+                {% for e in empresas %}
+                    <option value="{{ e }}" 
+                        {% if filtros.empresa == e %}selected{% endif %}>
+                        {{ e }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div>
+            <label>Status:</label>
+            <select name="status">
+                <option value="">-- Todos --</option>
+                <option value="Aberto" 
+                    {% if filtros.status == 'Aberto' %}selected{% endif %}>Aberto</option>
+
+                <option value="Em Andamento" 
+                    {% if filtros.status == 'Em Andamento' %}selected{% endif %}>Em Andamento</option>
+
+                <option value="Fechado" 
+                    {% if filtros.status == 'Fechado' %}selected{% endif %}>Fechado</option>
+            </select>
+        </div>
+
+        <!-- Botão aplicar -->
+        <button class="btn" type="submit">Aplicar Filtros</button>
+
+        <!-- Botão PDF -->
+        <a id="exportar-pdf-btn" class="btn" style="background:var(--cinza);color:var(--branco);" 
+           href="#" target="_blank">
+            <i class="fas fa-file-pdf"></i> Exportar PDF
+        </a>
+
+    </form>
+</div>
+
+
+{% if dados and dados|length > 0 %}
+<div class="card">
+    <h3>Resultados:</h3>
+    <p>Total de Registros: {{ dados|length }}</p>
+
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Cliente</th>
+            <th>Status</th>
+            <th>Abertura</th>
+        </tr>
+
+        {% for d in dados %}
+        <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.titulo }}</td>
+            <td>{{ d.cliente }}</td>
+            <td>{{ d.status }}</td>
+            <td>{{ d.data_abertura }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+
+<div class="card">
+    <h3>Gráfico</h3>
+    <canvas id="chartRelatorio" style="max-height:350px;"></canvas>
+</div>
+
+{% else %}
+<div class="card">
+    <p>Nenhum registro encontrado com os filtros aplicados.</p>
+</div>
+{% endif %}
+
+
+<!-- ========================= JS EXPORTAR PDF ========================= -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const btnPdf = document.getElementById('exportar-pdf-btn');
+    const form = document.getElementById('form-filtros');
+
+    if (!btnPdf || !form) return;
+
+    function atualizarLinkPDF() {
+        const formData = new FormData(form);
+        const params = new URLSearchParams();
+
+        for (const [key, value] of formData.entries()) {
+            if (value) params.append(key, value);
+        }
+
+        btnPdf.href = "{{ url_for('relatorios_export_pdf') }}" + "?" + params.toString();
+    }
+
+    // Atualiza ao carregar
+    atualizarLinkPDF();
+
+    // Atualiza sempre que mudar algo no form
+    form.addEventListener('change', atualizarLinkPDF);
+});
+</script>
+
+
+{% if dados %}
+<script>
+    const relDados = {{ dados | tojson }};
+    const labels = relDados.map(r => r.data_abertura);
+    const valores = relDados.map(() => 1); 
+
+    const ctx = document.getElementById("chartRelatorio");
+
+    if (ctx) {
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Chamados",
+                    data: valores,
+                    backgroundColor: 'rgba(0, 166, 81, 0.6)',
+                    borderColor: 'rgba(0, 166, 81, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    }
+</script>
+{% endif %}
+
+{% endblock %}

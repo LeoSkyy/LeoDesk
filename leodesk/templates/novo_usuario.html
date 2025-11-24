@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>👤 Novo Usuário</h1>
+
+<div class="card form-card" style="max-width:600px;margin:auto;">
+
+    <form method="POST">
+
+        <label>Usuário:</label>
+        <input type="text" name="usuario" required>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" required>
+
+        <label>Tipo:</label>
+        <select name="tipo" required>
+            <option value="admin">Administrador</option>
+            <option value="operador">Operador</option>
+            <option value="cliente">Cliente</option>
+        </select>
+
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="ativo">Ativo</option>
+            <option value="inativo">Inativo</option>
+        </select>
+
+        <label>Empresa:</label>
+        <select name="empresa">
+            <option value="">-- Selecione --</option>
+            {% for emp in empresas %}
+                <option value="{{ emp }}">{{ emp }}</option>
+            {% endfor %}
+        </select>
+
+        <button class="btn" type="submit">Salvar</button>
+        <a href="{{ url_for('usuarios') }}" class="btn btn-secondary">⬅ Voltar</a>
+
+    </form>
+
+</div>
+
+{% endblock %}

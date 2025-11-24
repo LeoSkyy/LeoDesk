@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>🏢 Editar Empresa</h1>
+
+<div class="card form-card">
+<form method="POST">
+
+    <label>ID:</label>
+    <input type="text" value="{{ empresa.id }}" disabled>
+
+    <label>Nome da Empresa:</label>
+    <input type="text" name="nome" value="{{ empresa.nome }}" required>
+
+    <label>CNPJ:</label>
+    <input type="text" name="cnpj" value="{{ empresa.cnpj }}" required>
+
+    <label>Status:</label>
+    <select name="status">
+        <option value="ativa" {% if empresa.status=='ativa' %}selected{% endif %}>ativa</option>
+        <option value="inativa" {% if empresa.status=='inativa' %}selected{% endif %}>inativa</option>
+    </select>
+
+    <button class="btn" type="submit">💾 Salvar Alterações</button>
+    <a href="/empresas" class="btn btn-secondary">⬅ Voltar</a>
+
+</form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>✏️ Editar Chamado #{{ chamado['id'] }}</h1>
+
+<div class="card form-card" style="max-width:900px;">
+  
+    <!-- FORMULÁRIO PRINCIPAL -->
+    <div id="tab-form" class="tab-content active">
+        <form method="POST" enctype="multipart/form-data">
+        
+            <!-- Campos do Chamado -->
+            <label>ID do Chamado:</label>
+            <input type="text" value="{{ chamado['id'] }}" disabled>
+
+            <label>Cliente:</label>
+            <input type="text" value="{{ chamado['cliente'] }}" disabled>
+            
+            <label>Título:</label>
+            <input type="text" name="titulo" value="{{ chamado['titulo'] }}" required>
+
+            <label>Descrição:</label>
+            <textarea name="descricao" required>{{ chamado['descricao'] }}</textarea>
+
+            <label>Status:</label>
+            <select name="status">
+            <option {% if chamado['status']=='Aberto' %}selected{% endif %}>Aberto</option>
+            <option {% if chamado['status']=='Em Andamento' %}selected{% endif %}>Em Andamento</option>
+            <option {% if chamado['status']=='Fechado' %}selected{% endif %}>Fechado</option>
+            </select>
+
+            <!-- EXIBE CAMPO DE AÇÕES APENAS PARA OPERADOR / ADMIN -->
+            {% if not is_cliente() %}
+            <label>Ações Executadas :</label>
+            <textarea name="acao_realizada" placeholder="Descreva o que foi feito..." rows="3"></textarea>
+            {% endif %}
+
+            <label>Novo Anexo (opcional):</label>
+            <input type="file" name="anexo">
+
+            <div style="margin-top:12px;">
+                <button class="btn" type="submit">💾 Salvar Alterações</button>
+                <a href="{{ url_for('chamados') }}" class="btn btn-secondary">⬅ Voltar</a>
+            </div>
+
+        </form>
+    </div>
+    
+    <hr style="margin:20px 0;">
+
+    <!-- TABS -->
+    <div class="tab-container">
+        <button class="tab-btn active" onclick="openTab(event, 'anexos')">📎 Anexos ({{ anexos|length }})</button>
+        <button class="tab-btn" onclick="openTab(event, 'historico')">🕒 Histórico ({{ historico|length }})</button>
+    </div>
+
+    <!-- ANEXOS -->
+    <div id="anexos" class="tab-content active">
+        {% if anexos %}
+            <ul class="list-files">
+            {% for a in anexos %}
+                <li>
+                    <span>{{ a['nome_arquivo'] }}</span>
+                    <small>({{ a['data_enviado'] }})</small>
+                    <a href="{{ url_for('download_anexo', anexo_id=a['id']) }}" class="btn-action">Baixar</a>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhum anexo para este chamado.</p>
+        {% endif %}
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div id="historico" class="tab-content" style="display:none;">
+
+        <a href="{{ url_for('editar_chamado', chamado_id=chamado['id']) }}" 
+           class="btn btn-secondary"
+           style="margin-bottom: 15px; display:inline-block;">
+            ⬅ Voltar ao Editor
+        </a>
+
+        {% if historico %}
+            <ul class="list-historico">
+            {% for h in historico %}
+                <li>
+                    <span class="historico-data">{{ h['data_registro'] }}</span>
+
+                    <span class="historico-usuario">
+                        por <strong>{{ h['usuario'] }}</strong>
+                    </span>
+
+                    <span class="historico-acao">
+                        ({{ h['acao'] }})
+                    </span>
+
+                    <p class="historico-detalhe">{{ h['detalhes'] }}</p>
+                </li>
+
+                {% if not loop.last %}
+                    <hr class="historico-separator">
+                {% endif %}
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhum histórico encontrado para este chamado.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<style>
+/* Estilos gerais */
+.tab-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--cinza-borda);
+    padding-bottom: 5px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.2s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -7px;
+}
+
+.tab-btn.active {
+    color: var(--verde);
+    border-bottom-color: var(--verde);
+}
+
+.tab-content {
+    padding-top: 15px;
+}
+
+.list-historico, .list-files {
+    list-style: none;
+    padding: 0;
+}
+
+.list-files li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--cinza-borda);
+}
+
+.historico-detalhe {
+    margin-top: 5px;
+    padding-left: 10px;
+    border-left: 3px solid var(--cinza-borda);
+    white-space: pre-wrap;
+}
+</style>
+
+<script>
+function openTab(evt, tabName) {
+    let tabcontent = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+
+    let tablinks = document.getElementsByClassName("tab-btn");
+    for (let i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+
+window.onload = function() {
+    document.getElementById('historico').style.display = 'none';
+    document.getElementById('anexos').style.display = 'block';
+}
+</script>
+
+{% endblock %}

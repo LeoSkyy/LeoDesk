@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>🏢 Nova Empresa</h1>
+
+<div class="card form-card">
+<form method="POST">
+
+    <label>Nome da Empresa:</label>
+    <input type="text" name="nome" required>
+
+    <label>CNPJ:</label>
+    <input type="text" name="cnpj" required>
+
+    <label>Status:</label>
+    <select name="status">
+        <option value="ativa">ativa</option>
+        <option value="inativa">inativa</option>
+    </select>
+
+    <button class="btn" type="submit">💾 Criar Empresa</button>
+    <a href="/empresas" class="btn btn-secondary">⬅ Cancelar</a>
+
+</form>
+</div>
+
+{% endblock %}

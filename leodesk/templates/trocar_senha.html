@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>Trocar Senha</h1>
+
+<div class="card form-card">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <p class="{{ 'erro' if cat=='error' else 'sucesso' }}">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Senha atual:</label>
+        <input type="password" name="senha_atual" required>
+
+        <label>Nova senha:</label>
+        <input type="password" name="senha_nova" required>
+
+        <label>Confirme a nova senha:</label>
+        <input type="password" name="senha_nova_conf" required>
+
+        <button class="btn" type="submit">Salvar</button>
+        <a href="{{ url_for('perfil') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+
+{% endblock %}

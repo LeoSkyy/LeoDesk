@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>Meu Perfil</h1>
+
+<div class="card">
+    <p><b>Usuário:</b> {{ user.usuario }}</p>
+    <p><b>Tipo:</b> {{ user.tipo }}</p>
+    <p><b>Status:</b> {{ user.status }}</p>
+
+    <a href="{{ url_for('trocar_senha') }}" class="btn">🔒 Trocar Senha</a>
+</div>
+
+{% endblock %}

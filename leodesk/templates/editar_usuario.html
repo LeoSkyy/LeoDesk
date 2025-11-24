@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>✏ Editar Usuário</h1>
+
+<div class="card" style="max-width:600px; margin:auto;">
+    <form method="POST">
+
+        <label>Usuário:</label>
+        <input type="text" name="usuario" value="{{ usuario.usuario }}" required>
+
+        <label>Tipo:</label>
+        <select name="tipo">
+            <option value="admin" {% if usuario.tipo == "admin" %}selected{% endif %}>Administrador</option>
+            <option value="operador" {% if usuario.tipo == "operador" %}selected{% endif %}>Operador</option>
+            <option value="cliente" {% if usuario.tipo == "cliente" %}selected{% endif %}>Cliente</option>
+        </select>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="ativo" {% if usuario.status == "ativo" %}selected{% endif %}>Ativo</option>
+            <option value="inativo" {% if usuario.status == "inativo" %}selected{% endif %}>Inativo</option>
+        </select>
+
+        <label>Empresa:</label>
+        <select name="empresa">
+            <option value="">-- Selecione --</option>
+
+            {% for emp in empresas %}
+            <option value="{{ emp }}" {% if usuario.empresa == emp %}selected{% endif %}>
+                {{ emp }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Nova Senha (opcional):</label>
+        <input type="password" name="senha">
+
+        <button type="submit" class="btn">Salvar</button>
+        <a href="{{ url_for('usuarios') }}" class="btn btn-secondary">⬅ Voltar</a>
+    </form>
+</div>
+
+{% endblock %}

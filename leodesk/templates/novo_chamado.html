@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block conteudo %}
+
+<h1>🆕 Novo Chamado</h1>
+
+<div class="card form-card">
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Título:</label>
+    <input type="text" name="titulo" required>
+
+    <label>Cliente:</label>
+    {% if usuario_tipo == 'cliente' %}
+        <input type="text" name="cliente" value="{{ usuario_atual }}" readonly>
+    {% else %}
+        <input type="text" name="cliente" required>
+    {% endif %}
+
+    <label>Descrição:</label>
+    <textarea name="descricao" required></textarea>
+
+    <label>Anexo (opcional):</label>
+
+    <div style="display:flex;gap:12px;align-items:center;">
+      <label class="file-btn" for="fileInput">📎 Selecionar arquivo</label>
+      <span class="file-name" id="fileName">Nenhum arquivo selecionado</span>
+      <input id="fileInput" class="file-input" type="file" name="anexo" accept=".png,.jpg,.jpeg,.gif,.pdf,.txt,.log,.zip">
+    </div>
+
+    <div style="margin-top:18px;">
+        <button class="btn" type="submit">💾 Criar Chamado</button>
+        <a href="/chamados" class="btn btn-secondary">⬅ Cancelar</a>
+    </div>
+
+</form>
+</div>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const fileNameEl = document.getElementById('fileName');
+  const fileBtn = document.querySelector('.file-btn');
+
+  if(fileInput){
+    fileBtn && fileBtn.addEventListener('click', ()=> fileInput.click());
+    fileBtn && fileBtn.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ fileInput.click(); e.preventDefault(); }});
+    fileInput.addEventListener('change', (ev)=>{
+      const f = ev.target.files && ev.target.files[0];
+      fileNameEl.textContent = f ? f.name : 'Nenhum arquivo selecionado';
+    });
+  }
+</script>
+
+{% endblock %}
