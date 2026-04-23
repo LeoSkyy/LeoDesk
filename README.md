@@ -104,3 +104,61 @@ Melhorar a organização, rastreabilidade e eficiência do suporte técnico por 
 ---
 
 ## 🧩 Estrutura do Projeto
+
+/static
+/templates
+/database
+/uploads
+app.py
+README.md
+
+
+---
+
+## ▶️ Como Executar o Projeto
+
+## ▶️ Como Executar o Projeto
+
+1. Clonar o repositório:
+
+git clone https://github.com/SEU-USUARIO/LeoDesk.git
+
+
+2. Acessar a pasta:
+
+cd LeoDesk
+
+
+3. Instalar dependências:
+
+pip install flask
+
+
+4. Executar o sistema:
+
+python app.py
+
+
+5. Acessar no navegador:
+
+http://localhost:5000
+
+
+## 📊 Resultados Esperados
+
+- Organização dos atendimentos  
+- Melhor controle dos chamados  
+- Histórico completo de ações  
+- Maior eficiência no suporte técnico  
+
+---
+
+## 📌 Status do Projeto
+
+🚧 Em desenvolvimento
+
+---
+
+## 👨‍💻 Autor
+
+Projeto desenvolvido por **Leonardo Machado de Oliveira**
